@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>đong đưa</title>
+    <!-- Favicon -->
+    <link
+      rel="apple-touch-icon"
+      sizes="57x57"
+      href="/favicon/apple-icon-57x57.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="60x60"
+      href="/favicon/apple-icon-60x60.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="72x72"
+      href="/favicon/apple-icon-72x72.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="76x76"
+      href="/favicon/apple-icon-76x76.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="/favicon/apple-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="/favicon/apple-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="/favicon/apple-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="/favicon/apple-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicon/apple-icon-180x180.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/favicon/android-icon-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="96x96"
+      href="/favicon/favicon-96x96.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/favicon/manifest.json" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta
+      name="msapplication-TileImage"
+      content="/favicon/ms-icon-144x144.png"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Đong Đưa - Không gian cafe phong cách rustic gỗ ấm cúng. Nơi bạn tìm thấy những tách cà phê muối và trà đào cam sả đậm vị giữa lòng phố."
+    />
+    <meta
+      name="keywords"
+      content="đong đưa, Đong Đưa, quán cafe, quán cà phê, quán nước, quán hội họp, quán nước đẹp, quán nước Xuân Thiều, xuân thiều"
+    />
+    <meta name="author" content="VIDOM" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dongdua.com/" />
+    <meta property="og:title" content="đong đưa - Cà Phê & Tiệm Trà Mộc Mạc" />
+    <meta
+      property="og:description"
+      content="Chút mộc mạc phía Tây thành phố. Khám phá menu đồ uống đặc sắc tại đong đưa."
+    />
+    <meta property="og:image" content="/images/thumbnail-share.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Font chữ và màu sắc chủ đạo của thiết kế */
+      .font-menu {
+        font-family: "Lora", serif;
+      }
+      .bg-menu {
+        background-color: #f2e1b9;
+      } /* Màu vàng kem mộc */
+      .text-menu-brown {
+        color: #7d4427;
+      } /* Màu nâu cánh gián */
+
+      /* Tùy chỉnh overlay */
+      #menuOverlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 100;
+        overflow-y: auto;
+        padding: 40px 0;
+        backdrop-filter: blur(8px);
+      }
+      #menuOverlay.active {
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Modal menu */
+      #menuModal {
+        height: fit-content;
+        width: 95%;
+        max-width: 1100px;
+        border: 1px solid rgba(125, 68, 39, 0.2);
+      }
+    </style>
+  </head>
+  <body class="px-10 font-sans text-stone-900 flex flex-col min-h-screen">
+    <nav
+      class="flex items-center justify-between py-3 bg-white/80 backdrop-blur-md sticky top-0"
+    >
+      <img
+        src="/images/1.png"
+        alt="logo quán"
+        class="h-10 md:h-12 w-auto object-contain"
+      />
+
+      <div class="hidden md:flex gap-8 font-medium text-stone-600 text-lg">
+        <a
+          href="javascript:void(0)"
+          onclick="toggleSpace(true)"
+          class="hover:text-amber-700 transition"
+          >Không gian</a
+        >
+        <a
+          href="javascript:void(0)"
+          onclick="toggleContact(true)"
+          class="hover:text-amber-700 transition"
+          >Liên hệ</a
+        >
+      </div>
+
+      <button
+        class="bg-amber-800 text-white px-5 py-2 rounded-full text-sx hover:bg-amber-900"
+      >
+        Đặt sự kiện
+      </button>
+    </nav>
+
+    <main class="max-w-6xl mx-auto mt-12 px-6 flex-grow">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="text-center md:text-left">
+          <span
+            class="text-amber-700 font-semibold tracking-widest uppercase text-sm"
+            >Trang chính thức</span
+          >
+          <h1
+            class="text-5xl md:text-5xl font-serif font-bold text-amber-700 mt-4 mb-6 leading-tight"
+          >
+            đong đưa
+          </h1>
+          <p
+            class="text-lg text-stone-600 mb-8 leading-relaxed font-hoai-niem italic opacity-95"
+          >
+            Giữa nhịp sống tất bật của thành phố,
+            <span class="text-amber-800 not-italic font-semibold"
+              >đong đưa</span
+            >
+            mở ra một khoảng không hoài niệm – nơi bạn có thể tự do học tập, say
+            mê làm việc, hay đơn giản là tự tình cùng một bản nhạc êm dịu.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+          >
+            <button
+              onclick="toggleMenu(true)"
+              class="bg-amber-800 text-white px-8 py-4 rounded-lg shadow-xl hover:scale-105 hover:bg-amber-900 transition font-bold"
+            >
+              Khám phá Menu
+            </button>
+            <!-- <button
+              class="border border-stone-300 px-8 py-4 rounded-lg hover:bg-white transition"
+            >
+              Về chúng tôi
+            </button> -->
+          </div>
+        </div>
+
+        <div class="relative group">
+          <img
+            src="/images/main.jpg"
+            alt="Coffee"
+            class="relative rounded-2xl shadow-2xl object-cover w-full h-[400px] md:h-[500px]"
+          />
+        </div>
+        <div
+          class="fixed right-10 top-1/2 -translate-y-1/2 flex flex-col gap-10 z-40"
+        >
+          <a href="#" class="hover:scale-110 transition-transform">
+            <img
+              src="/images/facebook.svg"
+              alt="facebook"
+              class="w-8 h-8 md:w-10 md:h-10"
+            />
+          </a>
+          <a href="#" class="hover:scale-110 transition-transform">
+            <img
+              src="/images/youtube.svg"
+              alt="youtube"
+              class="w-8 h-8 md:w-10 md:h-10"
+            />
+          </a>
+        </div>
+        <div class="fixed left-10 bottom-10 z-40">
+          <button
+            onclick="toggleMap(true)"
+            class="hover:scale-110 transition-transform bg-[#f2e1b9] p-2 rounded-full shadow-md border border-[#7d4427]/20"
+          >
+            <img
+              src="/images/map-pinned.svg"
+              alt="google map"
+              class="w-8 h-8 md:w-10 md:h-10"
+            />
+          </button>
+        </div>
+        <div
+          class="fixed right-10 bottom-10 z-40 group flex flex-col items-end"
+        >
+          <!-- Khung chữ: Dùng absolute để không đẩy nút bấm xuống -->
+          <div
+            class="absolute bottom-full mb-3 px-3 py-1 bg-[#7d4427] text-[#f2e1b9] text-sm rounded-md shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap"
+          >
+            Góp ý cho quán
+          </div>
+
+          <!-- Nút nhấn -->
+          <button
+            onclick="toggleFeedback(true)"
+            class="hover:scale-110 transition-transform bg-[#f2e1b9] p-2 rounded-full shadow-md border border-[#7d4427]/20"
+          >
+            <img
+              src="/images/user-pen.svg"
+              alt="feedback"
+              class="w-8 h-8 md:w-10 md:h-10"
+            />
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div
+        class="text-center py-1 mt-5 border-t border-stone-200 text-stone-500 text-sm"
+      >
+        <p>&copy; 2026 đong đưa. All rights reserved. Website by VIDOM</p>
+      </div>
+    </footer>
+    <!-- MENU OVERLAY -->
+    <div id="menuOverlay" onclick="toggleMenu(false)">
+      <!-- Container Modal -->
+      <div
+        id="menuModal"
+        class="bg-[#f2e1b9] p-6 md:p-6 rounded-sm shadow-2xl relative font-menu text-[#7d4427]"
+        onclick="event.stopPropagation()"
+      >
+        <!-- PHẦN ĐẦU (Logo & Địa chỉ) -->
+        <div class="flex flex-col md:flex-row justify-between items-start mb-5">
+          <div>
+            <h2 class="text-4xl font-bold lowercase leading-none mb-2">
+              đong đưa
+            </h2>
+            <p class="text-sm font-semibold">
+              861 Nguyễn Lương Bằng, phường Hải Vân, thành phố Đà Nẵng
+            </p>
+          </div>
+          <div class="mt-4 md:mt-0 text-right">
+            <div class="flex items-center gap-6 justify-end">
+              <span class="text-2xl font-bold uppercase"
+                >Menu phục vụ tại quầy</span
+              >
+            </div>
+            <p class="text-xs tracking-widest uppercase opacity-80">
+              Order at the counter
+            </p>
+          </div>
+        </div>
+
+        <!-- NỘI DUNG MENU CHÍNH -->
+        <div class="w-full space-y-12">
+          <!-- PHẦN TRÊN (Sữa Bắp & Trà Trái Cây) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Cột trái: Sữa Bắp -->
+            <div class="flex gap-4">
+              <div class="w-1/3">
+                <img
+                  src="/images/suabap.png"
+                  alt="Sữa bắp"
+                  class="w-full drop-shadow-xl"
+                />
+              </div>
+              <div class="w-2/3">
+                <div class="flex justify-between items-start mb-4">
+                  <!-- Bên trái: Tiêu đề -->
+                  <div>
+                    <h3 class="text-2xl font-bold uppercase leading-none">
+                      Sữa Bắp
+                    </h3>
+                    <p class="text-[15px] uppercase tracking-wider opacity-70">
+                      Corn Milk
+                    </p>
+                  </div>
+
+                  <!-- Bên phải: Cột Size -->
+                  <div
+                    class="text-2xl font-bold uppercase leading-none space-x-6"
+                  >
+                    <span>M</span>
+                    <span>L</span>
+                  </div>
+                </div>
+                <ul class="space-y-1 text-[15px]">
+                  <li>
+                    <p class="font-bold">Sữa bắp rau câu lá dứa</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Corn milk with pandan jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Sữa bắp thạch dừa</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Corn milk with coconut jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Sữa bắp thạch cà phê</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Corn milk with coffee jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Sữa bắp thạch sô-cô-la</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Corn milk with chocolate jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Sữa bắp trân châu trắng</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Corn milk with white pearls
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Sữa bắp trân châu caramel</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Corn milk with caramel pearls
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-1/3">
+                <img
+                  src="/images/tramit.png"
+                  alt="Sữa bắp"
+                  class="w-full drop-shadow-xl"
+                />
+              </div>
+              <div class="w-2/3">
+                <div class="flex justify-between items-start mb-4">
+                  <!-- Bên trái: Tiêu đề -->
+                  <div>
+                    <h3 class="text-2xl font-bold uppercase leading-none">
+                      Trà trái cây
+                    </h3>
+                    <p class="text-[15px] uppercase tracking-wider opacity-70">
+                      Fresh Fruit Tea
+                    </p>
+                  </div>
+
+                  <!-- Bên phải: Cột Size -->
+                  <div
+                    class="text-2xl font-bold uppercase leading-none space-x-6"
+                  >
+                    <span>M</span>
+                    <span>L</span>
+                  </div>
+                </div>
+                <ul class="space-y-1 text-[15px]">
+                  <!-- <li>
+                    <p class="font-bold">Trà mít</p>
+                    <p class="text-[15px] italic opacity-70">Jackfruit tea</p>
+                  </li> -->
+                  <li>
+                    <p class="font-bold">Trà mãng cầu</p>
+                    <p class="text-[15px] italic opacity-70">Soursop tea</p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Trà thơm</p>
+                    <p class="text-[15px] italic opacity-70">Pineapple tea</p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Trà xoài</p>
+                    <p class="text-[15px] italic opacity-70">Mango tea</p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Trà nhãn</p>
+                    <p class="text-[15px] italic opacity-70">Longan tea</p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Trà me thạch dừa</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Tamarind jelly with coconut jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Trà tắc nha đam</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Kumquat tea with aloe vera
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- Cột phải: Danh sách Trà Trái Cây -->
+          </div>
+
+          <!-- PHẦN DƯỚI (Sữa chua, Nước trái cây, Cà phê...) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <!-- Cột trái dưới -->
+            <div class="flex flex-col justify-between h-full">
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Sữa chua lắc -->
+                <div>
+                  <h3 class="text-2xl font-bold uppercase">Sữa Chua Lắc</h3>
+                  <p
+                    class="text-[15px] uppercase tracking-wider mb-3 opacity-70"
+                  >
+                    Yogurt
+                  </p>
+                  <ul class="space-y-2 text-[15px]">
+                    <!-- <li>
+                      <p class="font-bold">Sữa chua mít</p>
+                      <p class="text-[15px] italic opacity-70">
+                        Yogurt with jackfruit
+                      </p>
+                    </li> -->
+                    <li>
+                      <p class="font-bold">Sữa chua thanh long đỏ</p>
+                      <p class="text-[15px] italic opacity-70">
+                        Yogurt with red dragon fruit
+                      </p>
+                    </li>
+                    <li>
+                      <p class="font-bold">Sữa chua rau câu lá dứa</p>
+                      <p class="text-[15px] italic opacity-70">
+                        Yogurt with pandan jelly
+                      </p>
+                    </li>
+                    <li>
+                      <p class="font-bold">Sữa chua nha đam</p>
+                      <p class="text-[15px] italic opacity-70">
+                        Yogurt with aloe vera
+                      </p>
+                    </li>
+                  </ul>
+                </div>
+                <!-- Nước trái cây & Đồ nóng -->
+                <div class="space-y-6">
+                  <div>
+                    <h3 class="text-2xl font-bold uppercase">Nước Trái Cây</h3>
+                    <p
+                      class="text-[15px] uppercase tracking-wider mb-2 opacity-70"
+                    >
+                      Fruit Juice
+                    </p>
+                    <ul class="space-y-1 text-[15px]">
+                      <li>
+                        <p class="font-bold">Nước cam sành</p>
+                        <p class="text-[15px] italic opacity-70">
+                          Fresh orange juice
+                        </p>
+                      </li>
+                      <li>
+                        <p class="font-bold">Nước chanh dây</p>
+                        <p class="text-[15px] italic opacity-70">
+                          Passion fruit juice
+                        </p>
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 class="text-2xl font-bold uppercase text-[#c05621]">
+                      Thức Uống Nóng
+                    </h3>
+                    <p
+                      class="text-[15px] uppercase tracking-wider mb-1 opacity-70 text-[#c05621]"
+                    >
+                      Hot Drinks
+                    </p>
+                    <p class="font-bold text-[15px]">Trà gừng tắc mật ong</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Yogurt with pandan jelly
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hàng 2: Chè và Ăn Vặt nằm ngang hàng -->
+              <div class="mt-8 grid grid-cols-12 gap-4 items-start">
+                <!-- Mục Chè: Chiếm 8/12 phần chiều rộng (khoảng 66%) -->
+                <div class="col-span-8">
+                  <h3 class="text-2xl font-bold uppercase">Chè</h3>
+                  <p
+                    class="text-[15px] uppercase tracking-wider mb-3 opacity-70"
+                  >
+                    Vietnamese Sweet Soup
+                  </p>
+                  <!-- whitespace-nowrap: ép văn bản luôn nằm trên 1 dòng -->
+                  <div class="space-y-1 text-[15px] whitespace-nowrap">
+                    <p class="font-bold">
+                      Chè rau câu lá nếp nước đường thốt nốt
+                    </p>
+                    <p class="text-[15px] italic opacity-70">
+                      Pandan jelly sweet soup with palm sugar syrup
+                    </p>
+                    <p class="font-bold">
+                      Chè rau câu lá nếp flan nước đường thốt nốt
+                    </p>
+                    <p class="text-[15px] italic opacity-70">
+                      Pandan jelly with caramel flan sweet soup with palm sugar
+                      syrup
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Mục Ăn Vặt: Chiếm 4/12 phần còn lại -->
+                <div class="col-span-4 text-left pl-4">
+                  <h3 class="text-2xl font-bold uppercase italic">Ăn Vặt</h3>
+                  <p class="text-[15px] uppercase tracking-wider opacity-70">
+                    Street Food
+                  </p>
+                  <p class="font-bold text-[15px] mt-1 whitespace-nowrap">
+                    Hướng dương vị dừa
+                  </p>
+                  <p class="text-[15px] italic opacity-70 whitespace-nowrap">
+                    Coconut-flavored sunflower seeds
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cột phải dưới (Cà phê & Ăn vặt) -->
+            <div class="flex gap-4">
+              <div class="w-1/3">
+                <img
+                  src="/images/cafesocola.png"
+                  alt="Sữa bắp"
+                  class="w-full drop-shadow-xl"
+                />
+              </div>
+              <div class="w-2/3">
+                <div class="flex justify-between items-start mb-4">
+                  <!-- Bên trái: Tiêu đề -->
+                  <div>
+                    <h3 class="text-2xl font-bold uppercase leading-none">
+                      Cà phê pha phin
+                    </h3>
+                    <p class="text-[15px] uppercase tracking-wider opacity-70">
+                      Traditional coffee
+                    </p>
+                  </div>
+
+                  <!-- Bên phải: Cột Size -->
+                  <div
+                    class="text-2xl font-bold uppercase leading-none space-x-6"
+                  >
+                    <span>M</span>
+                    <span>L</span>
+                  </div>
+                </div>
+                <ul class="space-y-1 text-[15px]">
+                  <li>
+                    <p class="font-bold">Cà phê đen đá</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Iced black coffee
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Cà phê sữa đá</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Iced milk coffee
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Cà phê sữa thạch cà phê</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Milk coffee with coffee jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Cà phê sữa thạch sô-cô-la</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Milk coffee with chocolate jelly
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Bạc xỉu</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Bac Xiu &#40;Vietnamese milk coffee&#41;
+                    </p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Bạc xỉu thạch cà phê</p>
+                    <p class="text-[15px] italic opacity-70">Bac Xiu</p>
+                  </li>
+                  <li>
+                    <p class="font-bold">Bạc xỉu thạch sô-cô-la</p>
+                    <p class="text-[15px] italic opacity-70">
+                      Bac Xiu with chocolate jelly
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- MAP OVERLAY -->
+    <div
+      id="mapOverlay"
+      class="fixed inset-0 bg-black/70 backdrop-blur-md hidden z-[110] p-4 items-center justify-center"
+      onclick="toggleMap(false)"
+    >
+      <div
+        class="bg-white p-2 rounded-lg shadow-2xl w-full max-w-4xl h-[70vh] relative flex flex-col"
+        onclick="event.stopPropagation()"
+      >
+        <!-- Iframe Google Map -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.1941542097147!2d108.12895447460073!3d16.107254238419923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31421f55b9306edb%3A0x987cc6aaa2d9ce63!2zUXXDoW4gbsaw4bubYyDEkW9uZyDEkcawYQ!5e0!3m2!1svi!2s!4v1770003681831!5m2!1svi!2s"
+          class="w-full h-full rounded-sm"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </div>
+    <!-- SPACE OVERLAY -->
+    <div
+      id="spaceOverlay"
+      class="fixed inset-0 bg-black/80 backdrop-blur-md hidden z-[120] p-4 md:p-8 items-center justify-center"
+      onclick="toggleSpace(false)"
+    >
+      <div
+        class="w-full max-w-7xl h-[85vh] flex flex-col md:flex-row shadow-2xl overflow-hidden"
+        onclick="event.stopPropagation()"
+      >
+        <!-- CỘT TRÁI: Menu chọn tầng -->
+        <div
+          class="w-full md:w-1/4 bg-[#f2e1b9] p-6 flex flex-col border-r border-[#7d4427]/20"
+        >
+          <h2
+            class="font-serif text-3xl text-[#7d4427] mb-6 border-b border-[#7d4427]/20 pb-4"
+          >
+            Không gian quán
+          </h2>
+          <ul class="space-y-4 text-[#7d4427] font-medium text-lg">
+            <li
+              id="btn-floor1"
+              onclick="changeCategory('floor1')"
+              class="cursor-pointer hover:translate-x-2 transition-all p-2 rounded-sm bg-[#7d4427]/10"
+            >
+              Tầng 1
+            </li>
+            <li
+              id="btn-floor2"
+              onclick="changeCategory('floor2')"
+              class="cursor-pointer hover:translate-x-2 transition-all p-2 rounded-sm"
+            >
+              Tầng 2
+            </li>
+          </ul>
+
+          <div class="mt-auto pt-6 text-lg italic opacity-70 text-[#7d4427]">
+            Gác lại âu lo đong đưa một chút
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: Trình chiếu ảnh -->
+        <div
+          class="flex-1 bg-[#ede0c4] relative group flex items-center justify-center overflow-hidden"
+        >
+          <!-- Hình ảnh chính -->
+          <div class="w-full h-full p-2">
+            <img
+              id="spaceMainImage"
+              src="/images/floor1.jpg"
+              class="w-full h-full object-cover rounded-sm transition-opacity duration-500"
+              alt="Space Image"
+            />
+          </div>
+
+          <!-- Nút mũi tên điều hướng -->
+          <button
+            onclick="prevImage()"
+            class="absolute left-6 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/50 text-[#7d4427] p-3 rounded-full transition-all z-10"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <button
+            onclick="nextImage()"
+            class="absolute right-6 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/50 text-[#7d4427] p-3 rounded-full transition-all z-10"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+
+          <!-- Chỉ số ảnh (ví dụ: 1/3) -->
+          <div
+            id="imageCounter"
+            class="absolute bottom-6 right-6 bg-black/40 text-white px-3 py-1 rounded-full text-xs"
+          >
+            1 / 3
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- CONTACT OVERLAY -->
+    <div
+      id="contactOverlay"
+      class="fixed inset-0 bg-black/70 backdrop-blur-md hidden z-[130] p-4 items-center justify-center"
+      onclick="toggleContact(false)"
+    >
+      <div
+        class="bg-[#f2e1b9] w-full max-w-lg p-4 md:p-6 rounded-sm shadow-2xl relative text-[#7d4427] font-menu"
+        onclick="event.stopPropagation()"
+      >
+        <div class="space-y-8 text-lg">
+          <!-- Địa chỉ -->
+          <div class="flex items-start gap-3">
+            <div class="mt-1">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div>
+              <p
+                class="font-bold uppercase text-xl tracking-widest opacity-70 mb-1"
+              >
+                Địa chỉ
+              </p>
+              <p>861 Nguyễn Lương Bằng, p.Hải Vân, tp.Đà Nẵng</p>
+            </div>
+          </div>
+
+          <!-- Số điện thoại -->
+          <div class="flex items-start gap-3">
+            <div class="mt-1">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </div>
+            <div>
+              <p
+                class="font-bold uppercase text-xl tracking-widest opacity-70 mb-1"
+              >
+                Điện thoại
+              </p>
+              <p class="text-xl font-bold">096 999 5284</p>
+            </div>
+          </div>
+
+          <!-- Thời gian mở cửa -->
+          <div class="flex items-start gap-3">
+            <div class="mt-1">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <p
+                class="font-bold uppercase text-xl tracking-widest opacity-70 mb-1"
+              >
+                Giờ mở cửa
+              </p>
+              <p>07:00 – 22:00 hàng ngày</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- FEEDBACK OVERLAY -->
+    <div
+      id="feedbackOverlay"
+      class="fixed inset-0 bg-black/70 backdrop-blur-md hidden z-[140] p-2 items-center justify-center"
+      onclick="toggleFeedback(false)"
+    >
+      <div
+        class="bg-[#f2e1b9] w-full max-w-md p-3 md:p-8 rounded-sm shadow-2xl relative text-[#7d4427] font-menu"
+        onclick="event.stopPropagation()"
+      >
+        <p class="text-sx mb-4 italic opacity-80">
+          Cảm ơn bạn đã giúp đong đưa tốt hơn phiên bản của ngày hôm qua.
+        </p>
+
+        <form id="feedbackForm" onsubmit="handleSendFeedback(event)">
+          <textarea
+            id="feedbackContent"
+            name="message"
+            required
+            placeholder="Nhập ý kiến của bạn tại đây..."
+            class="w-full h-32 p-2 bg-white/50 border border-[#7d4427]/30 rounded-sm focus:outline-none focus:border-[#7d4427] transition-colors resize-none mb-4"
+          ></textarea>
+
+          <button
+            id="submitBtn"
+            type="submit"
+            class="w-full bg-[#7d4427] text-[#f2e1b9] py-2 rounded-sm font-bold uppercase tracking-widest hover:bg-[#5a2e18] transition-colors"
+          >
+            Gửi góp ý
+          </button>
+        </form>
+      </div>
+    </div>
+    <script src="/js/index.js"></script>
+  </body>
+</html>
